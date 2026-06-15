@@ -1,0 +1,58 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Gráfico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="chart-content">
+  <div class="selectors">
+    <div class="selector-wrap">
+      <label>Base</label>
+      <select [(ngModel)]="baseCurrency" (ngModelChange)="onCurrencyChange()" class="currency-select">
+        <option *ngFor="let c of currencies" [value]="c.code">{{ c.flag }} {{ c.code }}</option>
+      </select>
+    </div>
+    <ion-icon name="arrow-forward-outline" class="sep-icon"></ion-icon>
+    <div class="selector-wrap">
+      <label>Destino</label>
+      <select [(ngModel)]="targetCurrency" (ngModelChange)="onCurrencyChange()" class="currency-select">
+        <option *ngFor="let c of currencies" [value]="c.code">{{ c.flag }} {{ c.code }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="rate-summary">
+    <div class="rate-main">
+      <span class="rate-value" *ngIf="!isLoading">{{ formatNumber(currentRate) }}</span>
+      <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+      <span class="rate-pair">{{ baseCurrency }}/{{ targetCurrency }}</span>
+    </div>
+    <div class="rate-change" [class.positive]="rateChange! > 0" [class.negative]="rateChange! < 0" *ngIf="rateChange !== null">
+      <ion-icon [name]="rateChange > 0 ? 'trending-up-outline' : 'trending-down-outline'"></ion-icon>
+      {{ rateChange > 0 ? '+' : '' }}{{ rateChange }}% (30d)
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <p class="chart-label">Variação estimada — últimos 30 dias</p>
+    <canvas #chartCanvas class="chart-canvas"></canvas>
+    <p class="chart-disclaimer">* Dados históricos simulados com base na taxa atual para fins de visualização.</p>
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <div>
+        <span class="info-title">Taxa atual</span>
+        <span class="info-value">1 {{ baseCurrency }} = {{ formatNumber(currentRate) }} {{ targetCurrency }}</span>
+      </div>
+    </div>
+    <div class="info-card">
+      <ion-icon name="flag-outline"></ion-icon>
+      <div>
+        <span class="info-title">Fonte</span>
+        <span class="info-value">open.er-api.com</span>
+      </div>
+    </div>
+  </div>
+</ion-content>

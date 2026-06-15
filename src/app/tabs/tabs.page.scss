@@ -1,0 +1,14 @@
+.custom-tab-bar {
+  --background: #0d0f1a;
+  --border: 1px solid rgba(108,99,255,0.2);
+  --color: #7880a0;
+  --color-selected: #6c63ff;
+  padding-bottom: env(safe-area-inset-bottom);
+
+  ion-tab-button {
+    --color: #7880a0;
+    --color-selected: #6c63ff;
+    font-size: 0.65rem;
+    font-weight: 600;
+  }
+}

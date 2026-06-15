@@ -1,0 +1,10 @@
+{
+  "name": "IonicCoin",
+  "short_name": "IonicCoin",
+  "theme_color": "#6c63ff",
+  "background_color": "#0d0f1a",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/",
+  "icons": []
+}

@@ -1,0 +1,147 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>
+      <span class="logo-text">Ionic<span class="logo-accent">Coin</span></span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadRates()" [disabled]="isLoading">
+        <ion-icon name="refresh-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="converter-content">
+
+  <!-- Offline banner -->
+  <div class="offline-banner" *ngIf="isOffline">
+    <ion-icon name="cloud-offline-outline"></ion-icon>
+    <span>Offline — usando dados em cache{{ cacheAge ? ' de ' + cacheAge : '' }}</span>
+  </div>
+
+  <!-- Main card -->
+  <div class="converter-card">
+    <div class="card-header">
+      <span class="card-title">Conversor de Moedas</span>
+      <span class="updated-badge" *ngIf="lastUpdated">
+        <ion-icon name="time-outline"></ion-icon> {{ lastUpdated }}
+      </span>
+    </div>
+
+    <!-- FROM currency selector -->
+    <div class="currency-block">
+      <label class="block-label">DE</label>
+      <div class="currency-select" (click)="showFromList = !showFromList">
+        <span class="currency-flag">{{ getCurrencyInfo(fromCurrency)?.flag }}</span>
+        <div class="currency-info">
+          <span class="currency-code">{{ fromCurrency }}</span>
+          <span class="currency-name">{{ getCurrencyInfo(fromCurrency)?.name }}</span>
+        </div>
+        <ion-icon name="chevron-down-outline" [class.rotated]="showFromList"></ion-icon>
+      </div>
+
+      <div class="currency-dropdown" *ngIf="showFromList">
+        <ion-searchbar
+          [(ngModel)]="searchFrom"
+          (ionInput)="filterFrom($event)"
+          placeholder="Buscar moeda..."
+          [debounce]="200">
+        </ion-searchbar>
+        <div class="currency-list">
+          <div class="currency-item" *ngFor="let c of filteredFrom" (click)="selectFrom(c.code)">
+            <span class="item-flag">{{ c.flag }}</span>
+            <span class="item-code">{{ c.code }}</span>
+            <span class="item-name">{{ c.name }}</span>
+            <ion-icon name="checkmark" *ngIf="fromCurrency === c.code" class="check-icon"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Amount input -->
+    <div class="amount-block">
+      <label class="block-label">VALOR</label>
+      <div class="amount-input-wrap">
+        <span class="currency-symbol">{{ getCurrencyInfo(fromCurrency)?.symbol }}</span>
+        <input
+          type="number"
+          class="amount-input"
+          [(ngModel)]="amount"
+          (ngModelChange)="onAmountChange()"
+          placeholder="0,00"
+          min="0">
+      </div>
+    </div>
+
+    <!-- Swap button -->
+    <div class="swap-row">
+      <button class="swap-btn" (click)="swapCurrencies()">
+        <ion-icon name="swap-vertical-outline"></ion-icon>
+        Inverter
+      </button>
+      <div class="rate-display" *ngIf="rate">
+        <span>1 {{ fromCurrency }} = {{ formatNumber(rate) }} {{ toCurrency }}</span>
+      </div>
+    </div>
+
+    <!-- TO currency selector -->
+    <div class="currency-block">
+      <label class="block-label">PARA</label>
+      <div class="currency-select" (click)="showToList = !showToList">
+        <span class="currency-flag">{{ getCurrencyInfo(toCurrency)?.flag }}</span>
+        <div class="currency-info">
+          <span class="currency-code">{{ toCurrency }}</span>
+          <span class="currency-name">{{ getCurrencyInfo(toCurrency)?.name }}</span>
+        </div>
+        <ion-icon name="chevron-down-outline" [class.rotated]="showToList"></ion-icon>
+      </div>
+
+      <div class="currency-dropdown" *ngIf="showToList">
+        <ion-searchbar
+          [(ngModel)]="searchTo"
+          (ionInput)="filterTo($event)"
+          placeholder="Buscar moeda..."
+          [debounce]="200">
+        </ion-searchbar>
+        <div class="currency-list">
+          <div class="currency-item" *ngFor="let c of filteredTo" (click)="selectTo(c.code)">
+            <span class="item-flag">{{ c.flag }}</span>
+            <span class="item-code">{{ c.code }}</span>
+            <span class="item-name">{{ c.name }}</span>
+            <ion-icon name="checkmark" *ngIf="toCurrency === c.code" class="check-icon"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="result-block" *ngIf="result !== null">
+      <div class="result-label">RESULTADO</div>
+      <div class="result-amount">
+        <span class="result-symbol">{{ getCurrencyInfo(toCurrency)?.symbol }}</span>
+        <span class="result-value">{{ formatNumber(result) }}</span>
+      </div>
+      <div class="result-currency">{{ getCurrencyInfo(toCurrency)?.name }}</div>
+    </div>
+
+    <div class="empty-result" *ngIf="result === null && !isLoading">
+      <ion-icon name="calculator-outline"></ion-icon>
+      <p>Digite um valor para converter</p>
+    </div>
+
+  </div>
+
+  <!-- Quick rates -->
+  <div class="quick-rates" *ngIf="rates">
+    <h3 class="section-title">Taxas Rápidas vs {{ fromCurrency }}</h3>
+    <div class="rates-grid">
+      <div class="rate-chip" *ngFor="let c of ['USD','EUR','BRL','GBP','JPY','ARS']"
+           [class.active]="c === toCurrency"
+           (click)="selectTo(c)">
+        <span>{{ getCurrencyInfo(c)?.flag }} {{ c }}</span>
+        <span class="chip-rate">{{ formatNumber(rates.rates[c] / rates.rates[fromCurrency]) }}</span>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

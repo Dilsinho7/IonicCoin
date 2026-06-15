@@ -1,0 +1,39 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Histórico</ion-title>
+    <ion-buttons slot="end" *ngIf="history.length > 0">
+      <ion-button (click)="clearAll()" color="danger">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="history-content">
+  <div class="history-list" *ngIf="history.length > 0">
+    <div class="history-item" *ngFor="let item of history; let i = index">
+      <div class="item-flags">
+        <span>{{ getCurrencyInfo(item.from)?.flag }}</span>
+        <ion-icon name="arrow-forward-outline" class="arrow-icon"></ion-icon>
+        <span>{{ getCurrencyInfo(item.to)?.flag }}</span>
+      </div>
+      <div class="item-details">
+        <div class="item-main">
+          <span class="from-amount">{{ formatNumber(item.amount) }} {{ item.from }}</span>
+          <span class="equals">=</span>
+          <span class="to-amount">{{ formatNumber(item.result) }} {{ item.to }}</span>
+        </div>
+        <div class="item-meta">
+          <span class="rate-text">Taxa: 1 {{ item.from }} = {{ formatNumber(item.rate) }} {{ item.to }}</span>
+          <span class="date-text">{{ formatDate(item.timestamp) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="history.length === 0">
+    <ion-icon name="time-outline"></ion-icon>
+    <h3>Sem histórico</h3>
+    <p>Suas conversões aparecerão aqui.</p>
+  </div>
+</ion-content>

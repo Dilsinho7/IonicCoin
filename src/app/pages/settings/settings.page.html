@@ -1,0 +1,90 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Configurações</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="settings-content">
+  <div class="settings-group">
+    <div class="group-label">ATUALIZAÇÃO</div>
+    <div class="settings-card">
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-title">Frequência de atualização</span>
+          <span class="setting-desc">Com que frequência buscar novas taxas</span>
+        </div>
+      </div>
+      <div class="radio-group">
+        <label class="radio-item" *ngFor="let opt of [
+          {val:'always', label:'A cada conversão'},
+          {val:'hourly', label:'A cada hora'},
+          {val:'daily', label:'Diariamente'}
+        ]">
+          <input type="radio" [(ngModel)]="updateFrequency" [value]="opt.val" name="freq">
+          <span class="radio-label">{{ opt.label }}</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <div class="group-label">NOTIFICAÇÕES</div>
+    <div class="settings-card">
+      <div class="setting-row toggle-row">
+        <div class="setting-info">
+          <span class="setting-title">Alertas de variação</span>
+          <span class="setting-desc">Notificar quando a taxa variar mais de 2%</span>
+        </div>
+        <ion-toggle [(ngModel)]="enableNotifications" mode="ios"></ion-toggle>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <div class="group-label">PADRÕES</div>
+    <div class="settings-card">
+      <div class="setting-row">
+        <span class="setting-title">Moeda de origem padrão</span>
+        <select [(ngModel)]="defaultFrom" class="mini-select">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="BRL">BRL</option>
+          <option value="GBP">GBP</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span class="setting-title">Moeda de destino padrão</span>
+        <select [(ngModel)]="defaultTo" class="mini-select">
+          <option value="BRL">BRL</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <div class="group-label">CACHE</div>
+    <div class="settings-card">
+      <div class="setting-row toggle-row">
+        <div class="setting-info">
+          <span class="setting-title">Limpar cache de taxas</span>
+          <span class="setting-desc">Remove as taxas armazenadas localmente</span>
+        </div>
+        <button class="danger-btn" (click)="clearCache()">Limpar</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="save-btn" (click)="saveSettings()">
+    <ion-icon name="checkmark-circle-outline"></ion-icon>
+    Salvar Configurações
+  </button>
+
+  <div class="app-info">
+    <ion-icon name="logo-ionic" class="ionic-logo"></ion-icon>
+    <span>IonicCoin v{{ getAppVersion() }}</span>
+    <span class="sub">Desenvolvido com Ionic + Angular</span>
+  </div>
+</ion-content>

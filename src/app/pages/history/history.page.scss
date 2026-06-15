@@ -1,0 +1,55 @@
+ion-header ion-toolbar {
+  --background: #0d0f1a;
+  --color: #e8eaf0;
+  --border-color: transparent;
+}
+.history-content {
+  --background: #0d0f1a;
+  --color: #e8eaf0;
+}
+.history-list { padding: 12px 16px; }
+.history-item {
+  display: flex;
+  gap: 12px;
+  background: #161929;
+  border: 1px solid rgba(108,99,255,0.2);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.item-flags {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.4rem;
+  .arrow-icon { font-size: 0.8rem; color: #7880a0; }
+}
+.item-details { flex: 1; min-width: 0; }
+.item-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+  .from-amount { font-weight: 700; font-size: 0.95rem; color: #e8eaf0; }
+  .equals { color: #7880a0; font-size: 0.85rem; }
+  .to-amount { font-weight: 700; font-size: 0.95rem; color: #6c63ff; }
+}
+.item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  .rate-text, .date-text { font-size: 0.72rem; color: #7880a0; }
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  color: #7880a0;
+  text-align: center;
+  ion-icon { font-size: 3.5rem; margin-bottom: 12px; }
+  h3 { font-size: 1.1rem; margin: 0 0 6px; color: #e8eaf0; }
+  p { font-size: 0.85rem; margin: 0; }
+}

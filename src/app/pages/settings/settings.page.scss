@@ -1,0 +1,94 @@
+ion-header ion-toolbar { --background: #0d0f1a; --color: #e8eaf0; --border-color: transparent; }
+.settings-content { --background: #0d0f1a; --color: #e8eaf0; }
+
+.settings-group { margin: 16px 16px 0; }
+.group-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #6c63ff;
+  margin-bottom: 8px;
+}
+.settings-card {
+  background: #161929;
+  border: 1px solid rgba(108,99,255,0.2);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  &:last-child { border-bottom: none; }
+  &.toggle-row { gap: 12px; }
+  .setting-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .setting-title { font-size: 0.9rem; font-weight: 600; color: #e8eaf0; }
+  .setting-desc { font-size: 0.75rem; color: #7880a0; }
+}
+.radio-group {
+  padding: 0 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    input[type=radio] { accent-color: #6c63ff; width: 16px; height: 16px; }
+    .radio-label { font-size: 0.88rem; color: #e8eaf0; }
+  }
+}
+.mini-select {
+  background: #0d0f1a;
+  border: 1px solid rgba(108,99,255,0.3);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: #e8eaf0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  outline: none;
+  -webkit-appearance: none;
+}
+.danger-btn {
+  background: rgba(248,113,113,0.15);
+  border: 1px solid #f87171;
+  border-radius: 8px;
+  padding: 6px 14px;
+  color: #f87171;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+ion-toggle { --background: #7880a0; --background-checked: #6c63ff; --handle-background: #e8eaf0; --handle-background-checked: #fff; }
+.save-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: calc(100% - 32px);
+  margin: 20px 16px 0;
+  background: #6c63ff;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  ion-icon { font-size: 1.2rem; }
+}
+.app-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  color: #7880a0;
+  gap: 4px;
+  .ionic-logo { font-size: 2rem; color: #6c63ff; }
+  span { font-size: 0.85rem; font-weight: 600; }
+  .sub { font-size: 0.72rem; }
+}
