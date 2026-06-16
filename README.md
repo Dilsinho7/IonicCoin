@@ -29,19 +29,19 @@ IonicCoin é um aplicativo mobile de conversão de moedas que consome a API REST
 ## 🖼️ Telas do Aplicativo
 
 ### 1. Tela Principal — Conversor
-![Conversor](docs/screenshots/converter.png)
+![Conversor](docs/screenshots/tela-principal.png)
 > Interface de conversão com seletor de moedas, campo de valor, resultado e taxas rápidas.
 
 ### 2. Histórico de Conversões
-![Histórico](docs/screenshots/history.png)
+![Histórico](docs/screenshots/historico.png)
 > Todas as conversões recentes armazenadas localmente, com data, taxa e pares de moedas.
 
 ### 3. Gráfico de Cotação
-![Gráfico](docs/screenshots/chart.png)
+![Gráfico](docs/screenshots/grafico.png)
 > Visualização gráfica da variação cambial dos últimos 30 dias com canvas HTML5.
 
 ### 4. Configurações
-![Configurações](docs/screenshots/settings.png)
+![Configurações](docs/screenshots/ajustes.png)
 > Preferências de frequência de atualização, moedas padrão e gestão de cache.
 
 ---
